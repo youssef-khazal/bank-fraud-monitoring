@@ -1,0 +1,153 @@
+{
+  "version": "V3",
+  "commit": "60fb9a7",
+  "test_rows": 241672,
+  "test_frauds": 2652,
+  "test_fraud_rate": 0.011,
+  "fraud_rate_by_month": {
+    "6": 0.0123,
+    "7": 0.0093
+  },
+  "lgbm": {
+    "month5": {
+      "tpr": 0.7668,
+      "fpr": 0.05,
+      "alert_rate": 0.0565,
+      "tp": 1029.0,
+      "fp": 7306.0,
+      "pos": 1342.0,
+      "neg": 146154.0
+    },
+    "operational": {
+      "tpr": 0.7711,
+      "fpr": 0.0545,
+      "alert_rate": 0.0623,
+      "tp": 2045.0,
+      "fp": 13021.0,
+      "pos": 2652.0,
+      "neg": 239020.0
+    },
+    "operational_by_month": {
+      "6": {
+        "tpr": 0.7848,
+        "fpr": 0.0598,
+        "alert_rate": 0.0687,
+        "tp": 1309.0,
+        "fp": 8038.0,
+        "pos": 1668.0,
+        "neg": 134424.0
+      },
+      "7": {
+        "tpr": 0.748,
+        "fpr": 0.0476,
+        "alert_rate": 0.0542,
+        "tp": 736.0,
+        "fp": 4983.0,
+        "pos": 984.0,
+        "neg": 104596.0
+      }
+    },
+    "benchmark_tpr_at_5fpr": 0.7587,
+    "fairness": {
+      "fpr_group": 0.0906,
+      "fpr_rest": 0.0176,
+      "ratio": 0.1947
+    },
+    "cost_per_1000": {
+      "5x": 66.4372,
+      "20x": 104.1122,
+      "50x": 179.4622
+    }
+  },
+  "lr": {
+    "month5": {
+      "tpr": 0.6677,
+      "fpr": 0.05,
+      "alert_rate": 0.0556,
+      "tp": 896.0,
+      "fp": 7306.0,
+      "pos": 1342.0,
+      "neg": 146154.0
+    },
+    "operational": {
+      "tpr": 0.6557,
+      "fpr": 0.0542,
+      "alert_rate": 0.0608,
+      "tp": 1739.0,
+      "fp": 12964.0,
+      "pos": 2652.0,
+      "neg": 239020.0
+    },
+    "operational_by_month": {
+      "6": {
+        "tpr": 0.6715,
+        "fpr": 0.0578,
+        "alert_rate": 0.0654,
+        "tp": 1120.0,
+        "fp": 7774.0,
+        "pos": 1668.0,
+        "neg": 134424.0
+      },
+      "7": {
+        "tpr": 0.6291,
+        "fpr": 0.0496,
+        "alert_rate": 0.055,
+        "tp": 619.0,
+        "fp": 5190.0,
+        "pos": 984.0,
+        "neg": 104596.0
+      }
+    },
+    "benchmark_tpr_at_5fpr": 0.6444,
+    "fairness": {
+      "fpr_group": 0.0713,
+      "fpr_rest": 0.0368,
+      "ratio": 0.5166
+    },
+    "cost_per_1000": {
+      "5x": 72.5322,
+      "20x": 129.1999,
+      "50x": 242.5353
+    }
+  },
+  "benchmark_diff_lgbm_minus_lr": 0.1143,
+  "benchmark_diff_ci95": [
+    0.0992,
+    0.1305
+  ],
+  "operational_fpr_ci95": [
+    0.0536,
+    0.0554
+  ],
+  "monitoring": {
+    "tpr_month5": 0.7668,
+    "max_input_psi_months67": 4.1695,
+    "max_input_psi_no_counts_months67": 0.2247,
+    "max_score_psi_months67": 0.011
+  },
+  "retraining_month7": {
+    "static": {
+      "tpr": 0.748,
+      "fpr": 0.0476,
+      "alert_rate": 0.0542,
+      "tp": 736.0,
+      "fp": 4983.0,
+      "pos": 984.0,
+      "neg": 104596.0
+    },
+    "monthly_refit": {
+      "tpr": 0.7724,
+      "fpr": 0.0546,
+      "alert_rate": 0.0613,
+      "tp": 760.0,
+      "fp": 5708.0,
+      "pos": 984.0,
+      "neg": 104596.0
+    },
+    "tpr_diff_refit_minus_static": 0.0244,
+    "tpr_diff_ci95": [
+      0.0102,
+      0.0386
+    ]
+  }
+}

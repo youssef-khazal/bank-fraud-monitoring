@@ -1,0 +1,186 @@
+{
+  "P1": {
+    "benchmark_tpr": 0.5413,
+    "held": true
+  },
+  "P2": {
+    "diff": 0.0327,
+    "ci95": [
+      0.0205,
+      0.0469
+    ],
+    "held": false
+  },
+  "P3": {
+    "operational_fpr": 0.0592,
+    "ci95": [
+      0.0582,
+      0.0602
+    ],
+    "held": true
+  },
+  "P4": {
+    "fpr_group": 0.1406,
+    "fpr_rest": 0.0435,
+    "ratio": 0.3093,
+    "held": true
+  },
+  "P5": {
+    "tpr_change_v5": -0.384,
+    "tpr_change_base": 0.0399,
+    "max_input_psi_v5": 4.1771,
+    "max_input_psi_base": 4.258,
+    "max_input_psi_no_counts_v5": 0.2166,
+    "max_input_psi_no_counts_base": 0.2488,
+    "held": true
+  },
+  "P6": {
+    "spearman_score_psi": 0.2882,
+    "spearman_input_psi": 0.3881,
+    "spearman_alert_rate_change": 0.3291,
+    "blocks": 72,
+    "held": false
+  },
+  "P7": {
+    "tpr_diff": 0.0084,
+    "ci95": [
+      -0.0035,
+      0.0203
+    ],
+    "held": true
+  },
+  "by_version": {
+    "Base": {
+      "test_fraud_rate": 0.014,
+      "lgbm_benchmark_tpr": 0.5413,
+      "lgbm_operational": {
+        "tpr": 0.5799,
+        "fpr": 0.0592,
+        "alert_rate": 0.0665,
+        "tp": 1669.0,
+        "fp": 11973.0,
+        "pos": 2878.0,
+        "neg": 202133.0
+      },
+      "lr_benchmark_tpr": 0.5087,
+      "fpr_ratio_age50": 0.3093,
+      "monitoring": {
+        "tpr_month5": 0.54,
+        "max_input_psi_months67": 4.258,
+        "max_input_psi_no_counts_months67": 0.2488,
+        "max_score_psi_months67": 0.0199
+      },
+      "refit_tpr_diff_month7": 0.0084
+    },
+    "V1": {
+      "test_fraud_rate": 0.014,
+      "lgbm_benchmark_tpr": 0.5198,
+      "lgbm_operational": {
+        "tpr": 0.5549,
+        "fpr": 0.0608,
+        "alert_rate": 0.0677,
+        "tp": 1597.0,
+        "fp": 12280.0,
+        "pos": 2878.0,
+        "neg": 202132.0
+      },
+      "lr_benchmark_tpr": 0.4694,
+      "fpr_ratio_age50": 0.8236,
+      "monitoring": {
+        "tpr_month5": 0.5287,
+        "max_input_psi_months67": 4.273,
+        "max_input_psi_no_counts_months67": 0.2485,
+        "max_score_psi_months67": 0.0082
+      },
+      "refit_tpr_diff_month7": 0.0056
+    },
+    "V2": {
+      "test_fraud_rate": 0.014,
+      "lgbm_benchmark_tpr": 0.5521,
+      "lgbm_operational": {
+        "tpr": 0.5952,
+        "fpr": 0.0623,
+        "alert_rate": 0.0697,
+        "tp": 1713.0,
+        "fp": 12585.0,
+        "pos": 2878.0,
+        "neg": 202132.0
+      },
+      "lr_benchmark_tpr": 0.5274,
+      "fpr_ratio_age50": 0.1438,
+      "monitoring": {
+        "tpr_month5": 0.5514,
+        "max_input_psi_months67": 4.1306,
+        "max_input_psi_no_counts_months67": 0.2165,
+        "max_score_psi_months67": 0.0095
+      },
+      "refit_tpr_diff_month7": 0.0056
+    },
+    "V3": {
+      "test_fraud_rate": 0.011,
+      "lgbm_benchmark_tpr": 0.7587,
+      "lgbm_operational": {
+        "tpr": 0.7711,
+        "fpr": 0.0545,
+        "alert_rate": 0.0623,
+        "tp": 2045.0,
+        "fp": 13021.0,
+        "pos": 2652.0,
+        "neg": 239020.0
+      },
+      "lr_benchmark_tpr": 0.6444,
+      "fpr_ratio_age50": 0.1947,
+      "monitoring": {
+        "tpr_month5": 0.7668,
+        "max_input_psi_months67": 4.1695,
+        "max_input_psi_no_counts_months67": 0.2247,
+        "max_score_psi_months67": 0.011
+      },
+      "refit_tpr_diff_month7": 0.0244
+    },
+    "V4": {
+      "test_fraud_rate": 0.011,
+      "lgbm_benchmark_tpr": 0.4329,
+      "lgbm_operational": {
+        "tpr": 0.4747,
+        "fpr": 0.0599,
+        "alert_rate": 0.0645,
+        "tp": 1259.0,
+        "fp": 14319.0,
+        "pos": 2652.0,
+        "neg": 239020.0
+      },
+      "lr_benchmark_tpr": 0.4106,
+      "fpr_ratio_age50": 0.1497,
+      "monitoring": {
+        "tpr_month5": 0.544,
+        "max_input_psi_months67": 4.1299,
+        "max_input_psi_no_counts_months67": 0.219,
+        "max_score_psi_months67": 0.009
+      },
+      "refit_tpr_diff_month7": 0.0203
+    },
+    "V5": {
+      "test_fraud_rate": 0.011,
+      "lgbm_benchmark_tpr": 0.3511,
+      "lgbm_operational": {
+        "tpr": 0.3775,
+        "fpr": 0.0595,
+        "alert_rate": 0.063,
+        "tp": 1001.0,
+        "fp": 14214.0,
+        "pos": 2652.0,
+        "neg": 239020.0
+      },
+      "lr_benchmark_tpr": 0.3254,
+      "fpr_ratio_age50": 0.1943,
+      "monitoring": {
+        "tpr_month5": 0.7615,
+        "max_input_psi_months67": 4.1771,
+        "max_input_psi_no_counts_months67": 0.2166,
+        "max_score_psi_months67": 0.0066
+      },
+      "refit_tpr_diff_month7": 0.0132
+    }
+  }
+}
