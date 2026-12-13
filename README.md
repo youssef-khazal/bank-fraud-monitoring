@@ -66,7 +66,7 @@ CBPE or PAPE); this project measures the standard signals and proposes no new me
 (SHAP) rank device operating system, home phone validity, housing status, months at previous address and
 having other cards first; they describe the model, not the causes of fraud.
 
-Full numbers: [docs/results_test.md](docs/results_test.md). Plan and predictions: [docs/plan.md](docs/plan.md);
+Full write-up, with related work and every number: **[REPORT.md](REPORT.md)**. Raw tables: [docs/results_test.md](docs/results_test.md). Plan and predictions: [docs/plan.md](docs/plan.md);
 changes made before the test and why: [docs/deviations.md](docs/deviations.md); model choice on the
 validation month: [docs/model_choice.md](docs/model_choice.md).
 
