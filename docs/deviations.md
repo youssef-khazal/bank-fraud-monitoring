@@ -50,3 +50,10 @@ separability bias. They are used as inputs like the others.
 - **Added (reported, not predicted):** the largest input PSI without the four counts that trend over time
   (`velocity_6h`, `velocity_24h`, `velocity_4w`, `zip_count_4w`).
 - **When:** before the test months were opened.
+
+## Note added after the test (14 Dec 2026): what deviation 5 changed
+Once reworded, P5's second clause
+was close to certain to hold: `velocity_4w` dominates the largest input PSI of every version in the same way
+(4.13-4.27 over the blocks of months 6-7). The informative comparison is the input PSI without the trending
+counts (0.22 for Variant V vs 0.25 for Base), which was reported but not predicted. The dry run that prompted the
+rewording was run in the working shell and its output was not saved. P5's verdict is unchanged.

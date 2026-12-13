@@ -1,0 +1,134 @@
+{
+  "version": "V1",
+  "retraining_month7": {
+    "static": {
+      "tpr": 0.5623,
+      "fpr": 0.0593,
+      "alert_rate": 0.0667
+    },
+    "refit_same_month6_share": {
+      "tpr": 0.5679,
+      "fpr": 0.0574,
+      "alert_rate": 0.065
+    },
+    "refit_same_month7_alert_rate": {
+      "tpr": 0.5742,
+      "fpr": 0.0591,
+      "alert_rate": 0.0667
+    },
+    "tpr_diff_same_month7_alert_rate": 0.0119,
+    "tpr_diff_same_month7_alert_rate_ci95": [
+      -0.0007,
+      0.0252
+    ],
+    "benchmark_tpr_month7": {
+      "static": 0.535,
+      "refit": 0.5455
+    }
+  },
+  "cost": {
+    "own_month5_threshold": {
+      "lgbm": {
+        "5x": 91.1419,
+        "20x": 184.869,
+        "50x": 372.3233
+      },
+      "lr": {
+        "5x": 84.1374,
+        "20x": 199.0098,
+        "50x": 428.7547
+      }
+    },
+    "lgbm_at_lr_test_fpr": {
+      "fpr": 0.0465,
+      "tpr": 0.509,
+      "5x": 80.3034,
+      "20x": 183.6886,
+      "50x": 390.459
+    },
+    "lr_at_its_test_fpr": {
+      "fpr": 0.0465,
+      "tpr": 0.4545
+    },
+    "threshold_chosen_for_cost_on_month5": {
+      "lgbm": {
+        "5x": {
+          "cost": 62.8506,
+          "fpr": 0.0095,
+          "tpr": 0.2384
+        },
+        "20x": {
+          "cost": 184.6251,
+          "fpr": 0.0594,
+          "tpr": 0.5511
+        },
+        "50x": {
+          "cost": 319.4625,
+          "fpr": 0.1533,
+          "tpr": 0.7603
+        }
+      },
+      "lr": {
+        "5x": {
+          "cost": 65.2505,
+          "fpr": 0.0075,
+          "tpr": 0.1758
+        },
+        "20x": {
+          "cost": 199.6927,
+          "fpr": 0.0394,
+          "tpr": 0.427
+        },
+        "50x": {
+          "cost": 357.5094,
+          "fpr": 0.1251,
+          "tpr": 0.6664
+        }
+      }
+    }
+  },
+  "fairness": {
+    "share_aged_50_plus_months0_5": 0.111,
+    "fraud_rate_50_plus_months0_5": 0.0113,
+    "fraud_rate_under_50_months0_5": 0.0101,
+    "fraud_rate_50_plus_test": 0.0156,
+    "fraud_rate_under_50_test": 0.0138,
+    "lgbm": {
+      "fpr_group": 0.0721,
+      "fpr_rest": 0.0594,
+      "ratio": 0.8236
+    },
+    "lr": {
+      "fpr_group": 0.0725,
+      "fpr_rest": 0.0433,
+      "ratio": 0.5971
+    }
+  },
+  "missing_share_by_month": {
+    "prev_address_months_count": {
+      "5": 0.821,
+      "6": 0.7414,
+      "7": 0.647
+    },
+    "current_address_months_count": {
+      "5": 0.002,
+      "6": 0.0035,
+      "7": 0.009
+    },
+    "bank_months_count": {
+      "5": 0.2279,
+      "6": 0.2494,
+      "7": 0.286
+    },
+    "session_length_in_minutes": {
+      "5": 0.0017,
+      "6": 0.0025,
+      "7": 0.002
+    },
+    "intended_balcon_amount": {
+      "5": 0.7732,
+      "6": 0.7207,
+      "7": 0.8147
+    }
+  }
+}

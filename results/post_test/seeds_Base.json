@@ -1,0 +1,20 @@
+{
+  "1": {
+    "benchmark_tpr": 0.5497,
+    "operational_tpr": 0.5848,
+    "operational_fpr": 0.0606,
+    "fpr_ratio_age50": 0.3169
+  },
+  "2": {
+    "benchmark_tpr": 0.542,
+    "operational_tpr": 0.582,
+    "operational_fpr": 0.0605,
+    "fpr_ratio_age50": 0.3195
+  },
+  "3": {
+    "benchmark_tpr": 0.5455,
+    "operational_tpr": 0.5813,
+    "operational_fpr": 0.0605,
+    "fpr_ratio_age50": 0.3229
+  }
+}

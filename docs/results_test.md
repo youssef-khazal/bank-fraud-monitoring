@@ -4,6 +4,10 @@ Plan, deviations and model choice committed first (commit `60fb9a7`); `scripts/r
 otherwise. Raw output: `results/test/<version>.json`, `results/test/blocks_<version>.csv`,
 `results/test/summary.json`. Models fitted on months 0-4, threshold set on month 5 at 5% FPR.
 
+**Note (14 Dec 2026):** the numbers below are unchanged. Analyses added after the test refine three readings
+(retraining, cost, P6 correlations) and a few labels were made precise; see [post_test.md](post_test.md).
+Verdicts are unchanged.
+
 ## Scores by version (LightGBM unless stated)
 | Version | Fraud rate (test) | TPR month 5 | TPR months 6-7 (operational) | FPR months 6-7 | Benchmark TPR at 5% FPR | LR benchmark | FPR ratio age 50+ |
 |---|---|---|---|---|---|---|---|
@@ -26,20 +30,21 @@ otherwise. Raw output: `results/test/<version>.json`, `results/test/blocks_<vers
 | P7 | Monthly refitting changes month-7 TPR by less than 3 points (Base) | +0.8 points (-0.4 to +2.0) | Yes |
 
 ## Main finding: a silent failure
-On Variant V the model caught 76% of frauds in month 5 and 38% in months 6-7, a loss of half its frauds from
-the first week of month 6. None of the signals available without labels showed anything different from the
+On Variant V the model caught 76% of frauds in month 5 and 38% in months 6-7, a loss of half its frauds, present
+in every random block of months 6 and 7. None of the signals available without labels showed anything different from the
 base data, where nothing went wrong:
 
-| Months 6-7, largest value over the 8 blocks | Base (no problem) | Variant V (model failing) |
+| Months 6-7 | Base (no problem) | Variant V (model failing) |
 |---|---|---|
-| Input drift (largest PSI) | 4.26 | 4.18 |
+| Input drift (largest PSI, largest block) | 4.26 | 4.18 |
 | Input drift without the 4 trending counts | 0.25 | 0.22 |
-| Score drift (PSI of the model's scores) | 0.020 | 0.007 |
-| Alert rate, months 6-7 | 6.7% | 6.3% |
+| Score drift (PSI of the model's scores, largest block) | 0.020 | 0.007 |
+| Alert rate, overall (largest block) | 6.65% (7.36%) | 6.30% (6.50%) |
 
 Only the labels revealed it, and they arrive about a month late. Refitting at the start of month 7 with the
-labels then available (months 0-5) did not help (+1.3 points, interval 0.0 to +2.5), because those months
-still carry the pattern that disappeared. The variant was built by the dataset authors to have exactly this
+labels then available (months 0-5) did not help: +1.3 points (interval 0.0 to +2.5) at the same month-6 alert
+share, and -0.2 at the same month-7 alert rate (post-test; the +1.3 came from extra alerts). Those months still
+carry the pattern that disappeared. The variant was built by the dataset authors to have exactly this
 kind of change; whether real fraud changes this way is outside what this data can show.
 
 ## Other observations
@@ -48,8 +53,9 @@ kind of change; whether real fraud changes this way is outside what this data ca
 - **Fairness.** Honest applicants aged 50 or more are wrongly flagged about three times as often as younger
   ones on Base (14.06% vs 4.35%).
 - **LGBM vs LR.** LGBM is better on every version, by 2-11 points (largest on V3). With a missed fraud
-  costing 5 times a wrongly refused applicant, LR's operating point is cheaper (82 vs 88 per 1,000
-  applications); at 20x and 50x LGBM is cheaper (176 vs 188, 353 vs 398).
+  costing 5 times a wrongly refused applicant, LR's fixed threshold looked cheaper (82 vs 88 per 1,000
+  applications); at 20x and 50x LGBM's was (176 vs 188, 353 vs 398). Post-test: this came from the two
+  thresholds drifting to different FPRs (LR 4.77%, LGBM 5.92%); at the same FPR LGBM is cheaper at all three.
 - **Explanations (SHAP, Base, 20,000 test applications).** Largest average contributions: device
   operating system, whether the home phone number is valid, housing status, months at previous address,
   having other cards.

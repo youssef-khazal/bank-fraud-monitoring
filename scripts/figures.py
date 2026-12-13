@@ -54,8 +54,12 @@ def silent_failure():
             dy = 0
             if abs(v[col].iloc[-1] - b[col].iloc[-1]) < 0.08 * ymax:
                 dy = 6 if (name[0] == hi) else -6
-            ax.plot(d["x"], d[col], color=color, lw=2, marker="o", ms=5,
-                    markeredgecolor="white", markeredgewidth=1.5, zorder=3)
+            ax.plot(d["x"], d[col], color=color, ls="none", marker="o", ms=6,
+                    markeredgecolor="white", markeredgewidth=1.2, zorder=3)
+            for m in (5, 6, 7):  # month mean as a short bar; blocks are random splits, not weeks
+                g = d[d["month"] == m]
+                ax.plot([g["x"].min() - 0.3, g["x"].max() + 0.3], [g[col].mean()] * 2, color=color, lw=2,
+                        alpha=0.6, zorder=2)
             ax.annotate(name, (d["x"].iloc[-1], d[col].iloc[-1]), xytext=(8, dy),
                         textcoords="offset points", va="center", color=TEXT, fontsize=9)
         for xs in (3.5, 7.5):
@@ -68,9 +72,9 @@ def silent_failure():
         ax.tick_params(axis="x", length=0)
     axes[-1].set_xticks([1.5, 5.5, 9.5], ["Month 5 (threshold set)", "Month 6", "Month 7"])
     axes[-1].tick_params(axis="x", length=0)
-    fig.suptitle("Variant V loses half its frauds while every label-free signal looks like Base",
+    fig.suptitle("Variant V loses half its frauds; no label-free signal looks worse than on Base",
                  x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXT)
-    fig.text(0.01, -0.01, "4 random blocks per month. Model and threshold fixed after month 5. "
+    fig.text(0.01, -0.01, "Dots: 4 random blocks per month (not weeks); bars: month average. Model and threshold fixed after month 5. "
              "Data: Feedzai BAF (CC BY-NC-SA 4.0).", fontsize=8, color=TEXT2)
     fig.tight_layout()
     fig.savefig(OUT / "silent_failure.png")

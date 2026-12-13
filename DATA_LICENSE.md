@@ -18,7 +18,7 @@ The dataset itself is not included: download it from Kaggle and run `scripts/pre
 
 | Files | What they contain | Changes made |
 |---|---|---|
-| `results/validation.jsonl`, `results/test/*.json`, `results/test/blocks_*.csv` | Aggregate scores (rates, counts, drift indices) of the project's models on the dataset; no row of the data | Computed by this project's code |
+| `results/validation.jsonl`, `results/test/*.json`, `results/test/blocks_*.csv`, `results/post_test.json`, `results/post_test/*.json` | Aggregate scores (rates, counts, drift indices) of the project's models on the dataset; no row of the data | Computed by this project's code |
 | `docs/images/*.png`, `docs/*.md` | Figures and tables of these scores, and summary statistics of the data | Computed and drawn by this project |
 
 These files are shared under **CC BY-NC-SA 4.0**, for non-commercial use, with credit to the authors above.
