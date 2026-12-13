@@ -31,7 +31,8 @@ Variant IV changes the fraud-rate gap between age groups at the test period; Var
 | Test | 6-7 | run once, by a script that refuses to run unless plan and code are committed |
 
 Final models are refitted on months 0-4 (the labels a bank would have when month 6 starts, with a delay of
-about one month). The protected groups are applicants over 50 and 50 or younger (as in the paper).
+about one month). The protected groups are applicants aged 50 or more and applicants under 50 (as in
+the paper; age is recorded by decade).
 
 ## 4. Models
 - **LR:** logistic regression on standardised numeric inputs and one-hot categories (baseline).
@@ -67,11 +68,11 @@ at the start of month 7 on months 0-5).
 - **P2.** On Base, LGBM catches at least 5 points more frauds than LR at the benchmark score.
 - **P3.** On Base, the operational threshold fixed on month 5 gives an FPR between 3.5% and 6.5% on
   months 6-7.
-- **P4.** On Base, predictive equality between age groups is below 0.5 (older applicants are flagged
-  wrongly more often), at the operational threshold.
-- **P5.** On Variant V, LGBM's TPR at the operational threshold differs between month 5 and months 6-7 by
-  at least 3 points, while the largest input PSI of every block of months 6-7 stays below 0.1 (the change
-  is silent for input monitoring).
+- **P4.** On Base, predictive equality between age groups is below 0.5 (applicants aged 50 or more are
+  flagged wrongly more often), at the operational threshold.
+- **P5.** On Variant V, LGBM's TPR at the operational threshold changes between month 5 and months 6-7 by
+  at least 3 points more (in absolute value) than on Base, while Variant V's largest input PSI over the
+  blocks of months 6-7 is within 25% of Base's (input monitoring shows the same picture for both).
 - **P6.** Across all versions and blocks of months 5-7, the absolute change in TPR (vs month 5) correlates
   better with score drift than with input drift (Spearman, both reported).
 - **P7.** On Base, monthly refitting changes month-7 TPR at the operational threshold by less than 3
