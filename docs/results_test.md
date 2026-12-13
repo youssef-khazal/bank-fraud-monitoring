@@ -20,7 +20,7 @@ otherwise. Raw output: `results/test/<version>.json`, `results/test/blocks_<vers
 | P1 | Base LGBM catches 45-65% of frauds (benchmark) | 54.1% | Yes |
 | P2 | LGBM at least 5 points above LR (benchmark, Base) | 3.3 points (95% interval 2.1 to 4.7) | **No** |
 | P3 | Operational FPR on months 6-7 between 3.5% and 6.5% (Base) | 5.9% (5.8 to 6.0) | Yes |
-| P4 | Predictive equality below 0.5 (Base) | 0.31: 14.1% of honest applicants aged 50+ flagged vs 4.4% of the others | Yes |
+| P4 | Predictive equality below 0.5 (Base) | 0.31: 14.06% of honest applicants aged 50+ flagged vs 4.35% of the others | Yes |
 | P5 | Variant V's TPR change at least 3 points larger than Base's, with input PSI within 25% of Base's | V5 -38.4 points vs Base +4.0; input PSI 4.18 vs 4.26 | Yes |
 | P6 | Score drift tracks the TPR change better than input drift (Spearman, 72 blocks) | score 0.29, input 0.39, alert rate 0.33 | **No** |
 | P7 | Monthly refitting changes month-7 TPR by less than 3 points (Base) | +0.8 points (-0.4 to +2.0) | Yes |
@@ -46,7 +46,7 @@ kind of change; whether real fraud changes this way is outside what this data ca
 - **The threshold set in advance flags more than planned.** Set for 5% FPR on month 5, it gave 6.5% in
   month 6 and 5.3% in month 7 on Base (5.5-6.2% over both months, depending on the version).
 - **Fairness.** Honest applicants aged 50 or more are wrongly flagged about three times as often as younger
-  ones on Base (14.1% vs 4.4%).
+  ones on Base (14.06% vs 4.35%).
 - **LGBM vs LR.** LGBM is better on every version, by 2-11 points (largest on V3). With a missed fraud
   costing 5 times a wrongly refused applicant, LR's operating point is cheaper (82 vs 88 per 1,000
   applications); at 20x and 50x LGBM is cheaper (176 vs 188, 353 vs 398).
